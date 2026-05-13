@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celtic Supporters Club — Luton Branch · Chobham Street</title>
+<meta name="description" content="The Luton branch of the Celtic Supporters Club. A home from home for Glasgow Celtic FC fans in Bedfordshire — every match, every season. Chobham Street, Luton.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Newsreader:opsz,ital,wght@6..72,0,400;6..72,0,600;6..72,1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green:    #00582C;   /* deep Celtic pitch green */
+    --green-d:  #003C1E;   /* shadow green */
+    --hoop:     #F1ECDF;   /* aged hoop / pub-paper white */
+    --hoop-d:   #E5DECB;
+    --ink:      #0E1410;   /* near-black, warm */
+    --brass:    #C9A24A;   /* crest brass */
+    --brass-d:  #8E6E26;
+    --display:  "Big Shoulders Display", "Impact", sans-serif;
+    --body:     "Newsreader", Georgia, serif;
+  }
+
+  *,*::before,*::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--hoop);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: clamp(1rem, .55rem + .8vw, 1.1rem);
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* paper texture overlay — kills the flat AI look */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: .35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .05  0 0 0 0 .04  0 0 0 0 .02  0 0 0 .35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  h1,h2,h3 { text-wrap: balance; margin: 0; }
+  p { text-wrap: pretty; hyphens: auto; margin: 0 0 1em; }
+
+  a { color: inherit; text-underline-offset: .15em; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); position: relative; z-index: 2; }
+
+  /* ── matchday status pill (top of page) ───────────────── */
+  .strip {
+    background: var(--ink); color: var(--hoop);
+    font-family: var(--display); font-weight: 500;
+    text-transform: uppercase; letter-spacing: .08em;
+    font-size: .82rem;
+    padding: .55rem 0;
+    position: relative; z-index: 3;
+  }
+  .strip .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: .5rem 1.25rem;
+  }
+  .strip .dot {
+    display: inline-block; width: .55rem; height: .55rem; border-radius: 50%;
+    background: var(--brass); margin-right: .55rem;
+    box-shadow: 0 0 0 4px rgba(201,162,74,.18);
+  }
+  .strip .right { display: flex; gap: 1.25rem; align-items: center; }
+  .strip .right a { text-decoration: none; }
+  .strip .right a:hover { color: var(--brass); }
+
+  /* ── nav / brand ─────────────────────────────────────── */
+  header.top {
+    background: var(--hoop);
+    border-bottom: 1px solid rgba(14,20,16,.12);
+    position: relative; z-index: 3;
+  }
+  header.top .wrap {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding-top: 1.1rem; padding-bottom: 1.1rem;
+  }
+  .brand {
+    display: flex; align-items: center; gap: .9rem;
+    text-decoration: none;
+  }
+  .crest {
+    width: 54px; height: 54px;
+    flex: 0 0 54px;
+  }
+  .brand .name {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 1.15rem;
+    line-height: .95;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .brand .name span {
+    display: block;
+    font-weight: 500;
+    font-size: .72rem;
+    color: var(--ink); opacity: .7;
+    letter-spacing: .12em;
+    margin-top: .15rem;
+  }
+  nav.primary { justify-self: center; display: flex; gap: 1.6rem; }
+  nav.primary a {
+    font-family: var(--display); font-weight: 700;
+    text-transform: uppercase; font-size: .92rem; letter-spacing: .06em;
+    text-decoration: none; color: var(--ink);
+    position: relative; padding: .25rem 0;
+  }
+  nav.primary a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
+    height: 2px; background: var(--green); transform: scaleX(0);
+    transform-origin: left; transition: transform .25s ease;
+  }
+  nav.primary a:hover::after { transform: scaleX(1); }
+  .ring {
+    display: inline-flex; align-items: center; gap: .55rem;
+    padding: .55rem 1.1rem;
+    border: 2px solid var(--ink);
+    background: var(--green); color: var(--hoop);
+    font-family: var(--display); font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; font-size: .9rem;
+    text-decoration: none;
+    transition: background .2s, color .2s, transform .2s;
+  }
+  .ring:hover { background: var(--brass); color: var(--ink); transform: translateY(-1px); }
+  .ring svg { width: 1rem; height: 1rem; }
+
+  @media (max-width: 820px) {
+    header.top .wrap { grid-template-columns: auto auto; }
+    nav.primary { display: none; }
+  }
+
+  /* ── HERO ────────────────────────────────────────────── */
+  .hero {
+    background: var(--green);
+    color: var(--hoop);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 6px solid var(--ink);
+  }
+  /* hooped band texture — subtle horizontal stripes echoing the Celtic shirt */
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 96px,
+      rgba(255,255,255,.025) 96px 192px
+    );
+    pointer-events: none;
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding-top: clamp(2.5rem, 6vw, 5.5rem);
+    padding-bottom: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: end;
+  }
+  .hero .kicker {
+    font-family: var(--display);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .22em;
+    font-size: .85rem;
+    color: var(--brass);
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: .7rem;
+  }
+  .hero .kicker .bar {
+    display: inline-block; width: 2.2rem; height: 1px; background: var(--brass);
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(3.5rem, 12vw, 9.5rem);
+    line-height: .82;
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+    color: var(--hoop);
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--brass);
+    display: block;
+    font-size: .82em;
+    margin-top: -.05em;
+  }
+  .hero h1 .small {
+    display: block;
+    font-family: var(--body);
+    font-style: italic;
+    font-weight: 400;
+    font-size: .19em;
+    color: var(--hoop);
+    opacity: .82;
+    margin-top: .9rem;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.4;
+    max-width: 32ch;
+  }
+  .hero .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-bottom: .35rem;
+  }
+  .meta-block {
+    border-top: 1px solid rgba(241,236,223,.32);
+    padding-top: 1rem;
+  }
+  .meta-block .label {
+    font-family: var(--display);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    font-size: .72rem;
+    color: var(--brass);
+    margin-bottom: .35rem;
+  }
+  .meta-block .value {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.2rem, 1.6vw, 1.55rem);
+    line-height: 1.15;
+    letter-spacing: .01em;
+  }
+  .meta-block .value a { text-decoration: none; }
+  .meta-block .value a:hover { color: var(--brass); }
+  .meta-block .sub {
+    font-family: var(--body);
+    font-style: italic;
+    opacity: .75;
+    font-size: .92rem;
+    margin-top: .25rem;
+  }
+
+  @media (max-width: 820px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero .meta { flex-direction: row; flex-wrap: wrap; gap: 1.25rem 2.25rem; }
+    .meta-block { flex: 1 1 11rem; }
+  }
+
+  /* ── marquee fixture strip ───────────────────────────── */
+  .marquee {
+    background: var(--ink);
+    color: var(--hoop);
+    overflow: hidden;
+    border-bottom: 6px solid var(--green);
+    position: relative; z-index: 2;
+  }
+  .marquee__track {
+    display: inline-flex;
+    gap: 3rem;
+    padding: 1.1rem 0;
+    white-space: nowrap;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    animation: scroll 40s linear infinite;
+    will-change: transform;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track { animation: none; }
+  }
+  .marquee__track span { display: inline-flex; align-items: center; gap: 3rem; }
+  .marquee__track .dia {
+    color: var(--brass);
+    font-size: 1.2em;
+    transform: translateY(-1px);
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── general section frame ───────────────────────────── */
+  section { position: relative; z-index: 2; }
+  .slab {
+    padding: clamp(3.5rem, 8vw, 7rem) 0;
+  }
+  .slab.cream { background: var(--hoop); }
+  .slab.green { background: var(--green); color: var(--hoop); }
+  .slab.dark  { background: var(--ink); color: var(--hoop); }
+
+  .eyebrow {
+    font-family: var(--display);
+    font-weight: 500;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font-size: .82rem;
+    color: var(--green);
+    margin-bottom: 1.2rem;
+    display: inline-flex; align-items: center; gap: .7rem;
+  }
+  .slab.green .eyebrow,
+  .slab.dark  .eyebrow { color: var(--brass); }
+  .eyebrow::before {
+    content: ""; width: 1.6rem; height: 1px; background: currentColor; opacity: .65;
+  }
+
+  h2.head {
+    font-family: var(--display);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(2.2rem, 5.5vw, 4.4rem);
+    line-height: .9;
+    letter-spacing: -.01em;
+    max-width: 22ch;
+  }
+
+  /* ── ABOUT (editorial split) ─────────────────────────── */
+  #about .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  #about .lede {
+    font-family: var(--body);
+    font-size: clamp(1.25rem, 1.4vw, 1.55rem);
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 40ch;
+  }
+  #about .lede em {
+    color: var(--green-d);
+    font-style: italic;
+  }
+  #about .body p {
+    margin-bottom: 1.1em;
+    max-width: 58ch;
+  }
+  #about .pull {
+    margin-top: 2rem;
+    border-left: 3px solid var(--green);
+    padding: .15rem 0 .15rem 1.4rem;
+    font-family: var(--display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(1.1rem, 1.6vw, 1.55rem);
+    line-height: 1.15;
+    letter-spacing: .01em;
+    color: var(--green-d);
+    max-width: 30ch;
+  }
+  @media (max-width: 760px) {
+    #about .wrap { grid-template-columns: 1fr; }
+  }
+
+  /* ── MATCHDAYS (cards on green slab) ─────────────────── */
+  #matchday .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .card {
+    background: var(--hoop);
+    color: var(--ink);
+    padding: 1.6rem 1.4rem 1.5rem;
+    position: relative;
+    border: 1px solid rgba(0,0,0,.08);
+  }
+  .card .num {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--brass-d);
+    margin-bottom: .6rem;
+    letter-spacing: -.02em;
+  }
+  .card h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    letter-spacing: .04em;
+    margin-bottom: .55rem;
+    color: var(--green-d);
+  }
+  .card p {
+    font-size: .96rem;
+    line-height: 1.5;
+    margin: 0;
+    color: var(--ink);
+    opacity: .82;
+  }
+
+  /* ── FIND US (asymmetric, postal-style) ──────────────── */
+  #findus .wrap {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: stretch;
+  }
+  .letter {
+    background: var(--hoop);
+    border: 1px solid rgba(14,20,16,.18);
+    padding: clamp(1.75rem, 3.5vw, 3rem);
+    position: relative;
+  }
+  .letter::before {
+    /* corner postage tab */
+    content: "EST. LUTON BRANCH";
+    position: absolute; top: 0; right: 0;
+    background: var(--green); color: var(--hoop);
+    font-family: var(--display); font-weight: 700;
+    font-size: .65rem; letter-spacing: .15em;
+    padding: .5rem .85rem;
+  }
+  .letter .label {
+    font-family: var(--display);
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    font-size: .75rem;
+    color: var(--brass-d);
+    margin-bottom: .4rem;
+  }
+  .letter address {
+    font-family: var(--display);
+    font-style: normal;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    line-height: 1.2;
+    color: var(--green-d);
+    text-transform: uppercase;
+    letter-spacing: .01em;
+    margin-bottom: 2rem;
+  }
+  .letter .row {
+    display: flex; flex-direction: column; gap: .25rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid rgba(14,20,16,.15);
+  }
+  .letter .row:last-of-type { border-bottom: 1px solid rgba(14,20,16,.15); }
+  .letter .row .k {
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: .72rem;
+    letter-spacing: .15em;
+    color: var(--ink); opacity: .55;
+  }
+  .letter .row .v {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.15rem, 1.4vw, 1.35rem);
+    letter-spacing: .01em;
+  }
+  .letter .row .v a {
+    color: var(--green-d);
+    text-decoration: underline;
+    text-decoration-color: rgba(0,88,44,.35);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .25em;
+  }
+  .letter .row .v a:hover { text-decoration-color: var(--brass); color: var(--ink); }
+  .letter .note {
+    margin-top: 1.6rem;
+    font-style: italic;
+    opacity: .75;
+    font-size: .95rem;
+  }
+
+  /* social block beside the letter */
+  .social {
+    background: var(--green-d);
+    color: var(--hoop);
+    padding: clamp(1.75rem, 3.5vw, 3rem);
+    display: flex; flex-direction: column; justify-content: space-between;
+    gap: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .social::after {
+    content: "1888";
+    position: absolute;
+    right: -.5rem; bottom: -2rem;
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 14rem;
+    line-height: 1;
+    color: rgba(241,236,223,.06);
+    pointer-events: none;
+  }
+  .social h3 {
+    font-family: var(--display);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+    line-height: 1;
+    letter-spacing: -.005em;
+    max-width: 16ch;
+    position: relative; z-index: 2;
+  }
+  .social p {
+    font-family: var(--body);
+    max-width: 36ch;
+    opacity: .88;
+    position: relative; z-index: 2;
+  }
+  .social .links { display: flex; flex-direction: column; gap: .85rem; position: relative; z-index: 2; }
+  .social .links a {
+    display: flex; align-items: center; gap: .85rem;
+    padding: .85rem 1rem;
+    background: rgba(241,236,223,.08);
+    border: 1px solid rgba(241,236,223,.18);
+    text-decoration: none;
+    color: var(--hoop);
+    font-family: var(--display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-size: .95rem;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .social .links a:hover {
+    background: var(--brass); color: var(--ink); border-color: var(--brass);
+  }
+  .social .links svg { width: 1.1rem; height: 1.1rem; flex: 0 0 1.1rem; }
+
+  @media (max-width: 820px) {
+    #findus .wrap { grid-template-columns: 1fr; }
+  }
+
+  /* ── ban tactics: scroll-driven reveals ──────────────── */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 35%;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(1.4rem); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  }
+
+  /* ── footer letterhead ───────────────────────────────── */
+  footer.foot {
+    background: var(--ink);
+    color: var(--hoop);
+    padding: clamp(2.5rem, 5vw, 4rem) 0 2rem;
+    border-top: 6px solid var(--green);
+    position: relative; z-index: 2;
+  }
+  footer .wrap {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  footer .mark {
+    font-family: var(--display);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    line-height: .95;
+    letter-spacing: -.005em;
+  }
+  footer .mark span { color: var(--brass); }
+  footer .mark + p { margin-top: .9rem; opacity: .7; max-width: 36ch; font-size: .95rem; }
+  footer h4 {
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: .8rem;
+    letter-spacing: .2em;
+    color: var(--brass);
+    margin: .25rem 0 1rem;
+    font-weight: 500;
+  }
+  footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .55rem; }
+  footer ul a {
+    text-decoration: none;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+  footer ul a:hover { color: var(--brass); }
+  footer .fine {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(241,236,223,.18);
+    padding-top: 1.5rem;
+    margin-top: 1rem;
+    display: flex; flex-wrap: wrap; gap: .5rem 1.5rem;
+    justify-content: space-between;
+    font-size: .82rem; opacity: .6;
+    font-family: var(--body); font-style: italic;
+  }
+  @media (max-width: 760px) {
+    footer .wrap { grid-template-columns: 1fr; }
+  }
+
+  ::selection { background: var(--brass); color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- top status / contact strip -->
+<div class="strip" role="region" aria-label="Quick contact">
+  <div class="wrap">
+    <span><span class="dot" aria-hidden="true"></span>The Luton Branch · Open on matchdays &amp; club nights</span>
+    <span class="right">
+      <a href="tel:+441582707222">01582 707 222</a>
+      <a href="https://www.facebook.com/Lutoncelticsupportersclub/" target="_blank" rel="noopener">Facebook</a>
+    </span>
+  </div>
+</div>
+
+<!-- masthead -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Celtic Supporters Club Luton — home">
+      <!-- four-leaf inspired crest, Celtic green + brass — generic shamrock avoided -->
+      <svg class="crest" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#00582C" stroke="#0E1410" stroke-width="2"/>
+        <circle cx="32" cy="32" r="24" fill="none" stroke="#C9A24A" stroke-width="1.2"/>
+        <g fill="#F1ECDF">
+          <path d="M32 14c4 4 4 10 0 14-4-4-4-10 0-14z"/>
+          <path d="M50 32c-4 4-10 4-14 0 4-4 10-4 14 0z"/>
+          <path d="M32 50c-4-4-4-10 0-14 4 4 4 10 0 14z"/>
+          <path d="M14 32c4-4 10-4 14 0-4 4-10 4-14 0z"/>
+          <circle cx="32" cy="32" r="3.4" fill="#C9A24A"/>
+        </g>
+      </svg>
+      <div class="name">
+        Celtic Supporters Club
+        <span>Luton Branch · Chobham Street</span>
+      </div>
+    </a>
+    <nav class="primary" aria-label="Sections">
+      <a href="#about">The Branch</a>
+      <a href="#matchday">Matchdays</a>
+      <a href="#findus">Find Us</a>
+    </nav>
+    <a class="ring" href="https://www.facebook.com/Lutoncelticsupportersclub/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.3-2.8h-2.7V9.4c0-.8.2-1.4 1.4-1.4h1.5V5.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v2.8h2.3V21h3.2z"/></svg>
+      Join Us On Facebook
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker"><span class="bar"></span> Glasgow Celtic FC · Luton Branch</div>
+      <h1>
+        The Bhoys
+        <em>Down South.</em>
+        <span class="small">A home from home for Celtic supporters in Bedfordshire — every kick, every roar, every season together on Chobham Street.</span>
+      </h1>
+    </div>
+
+    <aside class="meta">
+      <div class="meta-block">
+        <div class="label">Find the Club</div>
+        <div class="value">Chobham Street<br>Luton</div>
+        <div class="sub">A short walk from Luton town centre.</div>
+      </div>
+      <div class="meta-block">
+        <div class="label">Call Ahead</div>
+        <div class="value"><a href="tel:+441582707222">01582 707 222</a></div>
+        <div class="sub">Best for matchday bookings &amp; coach enquiries.</div>
+      </div>
+      <div class="meta-block">
+        <div class="label">Stay Tuned</div>
+        <div class="value"><a href="https://www.facebook.com/Lutoncelticsupportersclub/" target="_blank" rel="noopener">facebook.com/<br>Lutoncelticsupportersclub</a></div>
+        <div class="sub">Fixtures, club nights and away travel posted here first.</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Chobham Street &nbsp; <i class="dia">◆</i> &nbsp; Every Match Live &nbsp; <i class="dia">◆</i> &nbsp; Hail Hail &nbsp; <i class="dia">◆</i> &nbsp; The Luton Bhoys &nbsp; <i class="dia">◆</i> &nbsp; Glasgow Celtic FC &nbsp; <i class="dia">◆</i> &nbsp; Coach to Parkhead &nbsp; <i class="dia">◆</i> &nbsp; New Faces Welcome &nbsp; <i class="dia">◆</i> &nbsp;</span>
+    <span>Chobham Street &nbsp; <i class="dia">◆</i> &nbsp; Every Match Live &nbsp; <i class="dia">◆</i> &nbsp; Hail Hail &nbsp; <i class="dia">◆</i> &nbsp; The Luton Bhoys &nbsp; <i class="dia">◆</i> &nbsp; Glasgow Celtic FC &nbsp; <i class="dia">◆</i> &nbsp; Coach to Parkhead &nbsp; <i class="dia">◆</i> &nbsp; New Faces Welcome &nbsp; <i class="dia">◆</i> &nbsp;</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="slab cream" id="about">
+  <div class="wrap reveal">
+    <div>
+      <div class="eyebrow">The Branch</div>
+      <h2 class="head">A large group of like-minded folk.</h2>
+    </div>
+    <div class="body">
+      <p class="lede">We are the <em>Luton branch</em> of the Celtic Supporters Club — a clubhouse on Chobham Street where Glasgow Celtic FC fans gather, watch every match together, and carry the green-and-white south of the border.</p>
+      <p>Whether you grew up in Glasgow and the Bhoys came with you when you moved, or you fell for Celtic from a Bedfordshire sofa and never looked back, this is your room. There is a TV with the match on it, a bar with people who care as much as you do, and a phone number you can ring before you turn up.</p>
+      <p>The people make it. Generations of supporters, regulars who know your seat, newcomers who are welcome from the first whistle. We are not a chain. We are not a pop-up. We are the local branch — same address, same colours, same reasons.</p>
+      <div class="pull">If you bleed green, you’re already one of us.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MATCHDAYS -->
+<section class="slab green" id="matchday">
+  <div class="wrap reveal">
+    <div class="eyebrow">Matchdays &amp; Club Nights</div>
+    <h2 class="head">Every kick of the ball — together, on the day.</h2>
+
+    <div class="grid">
+      <article class="card">
+        <div class="num">01</div>
+        <h3>Every Celtic Match, Live</h3>
+        <p>League, cup, Europe — if Celtic are playing, the screens are on and the room is in. Pull up a stool, find your people.</p>
+      </article>
+      <article class="card">
+        <div class="num">02</div>
+        <h3>The Clubhouse Bar</h3>
+        <p>Members’ club bar with the prices a supporters’ club ought to have — not town-centre tariffs. Ring ahead to confirm what’s on tap.</p>
+      </article>
+      <article class="card">
+        <div class="num">03</div>
+        <h3>Coach Travel North</h3>
+        <p>Selected fixtures see the branch organise travel up to Parkhead and away days. Posted on Facebook first, so follow the page.</p>
+      </article>
+      <article class="card">
+        <div class="num">04</div>
+        <h3>Functions &amp; Members’ Nights</h3>
+        <p>The hall hosts member functions, fundraisers, and quiet pints between matches. Call the club for current dates and to book in.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FIND US -->
+<section class="slab cream" id="findus">
+  <div class="wrap reveal">
+    <div class="eyebrow">Find Us · Get In Touch</div>
+    <h2 class="head">Chobham Street, Luton.<br>Through the door, up the stairs, you’re home.</h2>
+
+    <div class="wrap" style="padding:0; margin-top: 2.5rem;">
+      <div class="letter">
+        <div class="label">The Branch House</div>
+        <address>
+          Celtic Supporters Club<br>
+          Luton Branch<br>
+          Chobham Street, Luton
+        </address>
+
+        <div class="row">
+          <span class="k">Telephone</span>
+          <span class="v"><a href="tel:+441582707222">01582 707 222</a></span>
+        </div>
+        <div class="row">
+          <span class="k">Find Us Online</span>
+          <span class="v"><a href="https://www.facebook.com/Lutoncelticsupportersclub/" target="_blank" rel="noopener">facebook.com / Lutoncelticsupportersclub</a></span>
+        </div>
+        <div class="row">
+          <span class="k">Best For</span>
+          <span class="v">Matchday bookings · Coach trips · New members</span>
+        </div>
+
+        <p class="note">Opening hours follow the football. Phone the branch or check Facebook for matchday times and club-night dates — the page is updated weekly.</p>
+      </div>
+
+      <aside class="social">
+        <div>
+          <h3>Welcome, Bhoy or Ghirl. Pull up a seat.</h3>
+          <p style="margin-top:1rem;">New faces are how a supporters’ club stays a supporters’ club. Drop in on a matchday, follow the Facebook page for fixtures, or give the branch a ring and one of the regulars will sort you out.</p>
+        </div>
+        <div class="links">
+          <a href="tel:+441582707222">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Ring the Branch — 01582 707 222
+          </a>
+          <a href="https://www.facebook.com/Lutoncelticsupportersclub/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.3-2.8h-2.7V9.4c0-.8.2-1.4 1.4-1.4h1.5V5.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v2.8h2.3V21h3.2z"/></svg>
+            Follow the Luton Bhoys on Facebook
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Celtic+Supporters+Club+Chobham+Street+Luton" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Get Directions to Chobham Street
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- footer letterhead -->
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <div class="mark">CELTIC<br>SUPPORTERS<br>CLUB <span>· LUTON</span></div>
+      <p>The Luton branch of the Celtic Supporters Club. A clubhouse on Chobham Street for Glasgow Celtic FC fans across Bedfordshire.</p>
+    </div>
+    <div>
+      <h4>The Branch</h4>
+      <ul>
+        <li><a href="#about">About the Branch</a></li>
+        <li><a href="#matchday">Matchdays</a></li>
+        <li><a href="#findus">Find &amp; Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Reach the Bhoys</h4>
+      <ul>
+        <li><a href="tel:+441582707222">01582 707 222</a></li>
+        <li><a href="https://www.facebook.com/Lutoncelticsupportersclub/" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&query=Celtic+Supporters+Club+Chobham+Street+Luton" target="_blank" rel="noopener">Chobham Street, Luton</a></li>
+      </ul>
+    </div>
+    <div class="fine">
+      <span>© Celtic Supporters Club, Luton Branch. Site by Binning.AI.</span>
+      <span>Hail Hail · The Bhoys Down South.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
